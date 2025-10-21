@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order - The Food Plates</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+<style>
+    body {
+        background-color: #41803c;
+        font-family: Arial, sans-serif;
+    }
+    .container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .header {
+        margin-bottom: 30px;
+    }
+    .restaurant-icon {
+        font-size: 50px;
+        color: #41803c;
+    }
+    .menu-card {
+        margin-top: 20px;
+    }
+    .table th, .table td {
+        text-align: center;
+    }
+    .price {
+        font-weight: bold;
+        color: #015d9c;
+    }
+    .opening-hours {
+        margin-top: 20px;
+        font-size: 1.2em;
+        color: #bbbbbb;
+    }
+    .nav-links { 
+        margin-bottom: 12px; 
+    }
+    .food-img{width:120px;
+        height:90px;
+        object-fit:cover;
+        border-radius:6px}
+
+    .menu-card{background:#fff;
+        padding:16px;
+        border-radius:8px;
+        box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+    .customer-card{
+        background:#fff;
+        padding:16px;
+        border-radius:8px;
+        box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+    .summary-card{
+        background:#fff;
+        padding:16px;
+        border-radius:8px;
+        box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+    .navbar-brand {
+        font-weight: bold;
+        font-size: 1.5rem;
+        color: #000000;
+    }
+    .btn {
+        font-weight: bold;
+        color: #000000;
+    }
+</style>
+</head>
+<body>
+<nav class="navbar bg-dark navbar-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">The Food Plates</a>
+    <div>
+      <a class="btn btn-sm btn-outline-light me-2" href="index.html">Home</a>
+      <a class="btn btn-sm btn-outline-light me-2" href="ordering_form.html">Order</a>
+      <a class="btn btn-sm btn-outline-light" href="contact_us.html">Contact  Us</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="menu-card">
+        <h5>Menu</h5>
+        <div class="form-check d-flex align-items-center mb-3">
+          <img src="https://static.chloeting.com/recipes/6200cf93382ba4ec17394113/images/1x1/hidden-veggie-mac-cheese-1675834225435-1x1.jpeg" alt="Mac" class="food-img me-3">
+          <input class="form-check-input me-2" type="checkbox" id="item1" value="8.99">
+          <label class="form-check-label" for="item1">Mac and Cheese — $8.99</label>
+        </div>
+        <div class="form-check d-flex align-items-center mb-3">
+          <img src="https://www.tasteofhome.com/wp-content/uploads/2024/05/Boiled-Shrimp_EXPS_FT24_276485_EC_050324_6.jpg" alt="Shrimp" class="food-img me-3">
+          <input class="form-check-input me-2" type="checkbox" id="item2" value="12.99">
+          <label class="form-check-label" for="item2">Shrimp — $12.99</label>
+        </div>
+        <div class="form-check d-flex align-items-center mb-3">
+          <img src="https://dinnerthendessert.com/wp-content/uploads/2020/01/Jalapeno-Popper-Stuffed-Meatballs-1x1-1.jpg" alt="Poppers" class="food-img me-3">
+          <input class="form-check-input me-2" type="checkbox" id="item3" value="6.99">
+          <label class="form-check-label" for="item3">Jalapeno Poppers — $6.99</label>
+        </div>
+        <div class="form-check d-flex align-items-center mb-3">
+          <img src="https://www.tasteofhome.com/wp-content/uploads/2017/09/Frozen-Greek-Vanilla-Yogurt_EXPS_GHTJS17_180581_D03_22_7b.jpg" alt="Yogurt" class="food-img me-3">
+          <input class="form-check-input me-2" type="checkbox" id="item4" value="4.99">
+          <label class="form-check-label" for="item4">Frozen Yogurt — $4.99</label>
+        </div>
+        <div class="form-check d-flex align-items-center mb-3">
+          <img src="https://www.allrecipes.com/thmb/UCgxpBEVPrWf6o0ZUos-kpiKHc0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/3939792-poached-pears-belle-helene-Chef-John-1x1-1-4cc64212732d45c1b816d93f62049c6e.jpg" alt="Pears" class="food-img me-3">
+          <input class="form-check-input me-2" type="checkbox" id="item5" value="3.99">
+          <label class="form-check-label" for="item5">Pears — $3.99</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="customer-card mb-3">
+        <h5>Customer Details</h5>
+        <div class="mb-2">
+          <label class="form-label">Name</label>
+          <input id="customer" class="form-control" placeholder="Your name">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Address</label>
+          <input id="address" class="form-control" placeholder="Delivery address">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Contact</label>
+          <input id="contact_number" class="form-control" placeholder="Phone">
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h5>Order Summary</h5>
+        <div id="order_output1"></div>
+        <div id="order_output2"></div>
+        <div id="order_output3"></div>
+        <div id="show" class="h5 mt-3"></div>
+        <div class="d-grid mt-3">
+          <button class="btn btn-primary" py-click="create_order">Create Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<py-script src="main2.py"></py-script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
